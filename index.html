@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>자기소개 - 박수연 | 동일미래과학고 뷰티디자인과</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* 색상만 바꾸면 전체 톤이 바뀝니다 */
+    :root {
+      --main: #c98b7d;         /* 메인 컬러 (로즈베이지) */
+      --main-light: #e3b6ab;
+      --main-lighter: #f3ddd6;
+      --main-dark: #a9675a;
+      --text: #453a37;
+      --text-soft: #6d5f5a;
+      --line: #ece0db;
+    }
+
+    body {
+      font-family: 'Nanum Gothic', 'Malgun Gothic', sans-serif;
+      background: #f6efec;
+      color: var(--text);
+      line-height: 1.7;
+      padding: 30px 15px;
+    }
+
+    .page {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #fff;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      box-shadow: 0 10px 40px rgba(150, 110, 100, 0.18);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    /* ===== 왼쪽 사이드바 ===== */
+    .sidebar {
+      background: linear-gradient(180deg, #d59d90 0%, #c98b7d 100%);
+      color: #fff;
+      padding: 45px 28px 50px;
+      text-align: center;
+    }
+
+    .photo {
+      width: 175px;
+      height: 175px;
+      border-radius: 50%;
+      background: #fff;
+      margin: 0 auto 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--main);
+      font-size: 15px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+    }
+    .photo img { width: 100%; height: 100%; object-fit: cover; }
+
+    .side-name {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 6px;
+      margin-bottom: 6px;
+    }
+    .side-role {
+      font-size: 15px;
+      opacity: 0.95;
+      letter-spacing: 1px;
+    }
+
+    .dots {
+      border-top: 2px dotted rgba(255, 255, 255, 0.55);
+      margin: 34px 8px;
+    }
+
+    .info-block { margin-bottom: 30px; }
+    .info-block:last-child { margin-bottom: 0; }
+    .info-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+    }
+    .info-icon svg { width: 26px; height: 26px; fill: #fff; }
+    .info-label {
+      font-size: 12px;
+      letter-spacing: 2px;
+      opacity: 0.85;
+      margin-bottom: 3px;
+    }
+    .info-text { font-size: 15px; font-weight: 700; }
+    .info-text span { display: block; font-weight: 400; font-size: 14px; }
+
+    /* ===== 오른쪽 본문 ===== */
+    .main { padding: 48px 45px 55px; }
+
+    .top-name {
+      font-size: 52px;
+      font-weight: 800;
+      color: var(--main-light);
+      letter-spacing: 4px;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+    .top-sub {
+      color: var(--text-soft);
+      font-size: 15px;
+      letter-spacing: 1px;
+      margin-bottom: 34px;
+    }
+
+    .pill {
+      border: 2px solid var(--main-light);
+      border-radius: 30px;
+      text-align: center;
+      padding: 11px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: var(--main-dark);
+      margin: 34px 0 22px;
+    }
+    .pill:first-of-type { margin-top: 0; }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 26px;
+      margin-bottom: 16px;
+    }
+    .tag {
+      color: var(--main-dark);
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .tag::before {
+      content: "○ ";
+      color: var(--main);
+      font-weight: 800;
+    }
+
+    .profile-text {
+      color: var(--text-soft);
+      font-size: 15px;
+    }
+    .profile-text + .profile-text { margin-top: 12px; }
+
+    /* 타임라인 */
+    .timeline {
+      border-left: 2px dotted var(--main-light);
+      margin-left: 8px;
+      padding-left: 26px;
+    }
+    .item { position: relative; padding-bottom: 26px; }
+    .item:last-child { padding-bottom: 0; }
+    .item::before {
+      content: "";
+      position: absolute;
+      left: -35px;
+      top: 4px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--main);
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 2px var(--main-light);
+    }
+    .item-when {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--main-dark);
+      letter-spacing: 1px;
+    }
+    .item-head {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+    .item-body { font-size: 14.5px; color: var(--text-soft); }
+
+    /* 전공 실기 역량 */
+    .skill { margin-bottom: 18px; }
+    .skill:last-child { margin-bottom: 0; }
+    .skill-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+    .skill-top em {
+      font-style: normal;
+      font-weight: 400;
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+    .bar {
+      height: 9px;
+      background: var(--main-lighter);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .bar i { display: block; height: 100%; background: var(--main); border-radius: 99px; }
+
+    /* 자격증 그리드 */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .cert {
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--main);
+      border-radius: 5px;
+      padding: 12px 16px;
+      background: #fdf8f6;
+    }
+    .cert-name { font-weight: 700; font-size: 15px; color: var(--text); }
+    .cert-tag { font-size: 12.5px; color: var(--text-soft); margin-top: 2px; }
+
+    /* 요약 카드 */
+    .facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .fact {
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 16px;
+      text-align: center;
+    }
+    .fact-num {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--main-dark);
+    }
+    .fact-label { font-size: 13px; color: var(--text-soft); margin-top: 3px; }
+
+    .hobby-text { font-size: 15px; color: var(--text-soft); }
+
+    @media (max-width: 720px) {
+      .page { grid-template-columns: 1fr; }
+      .main { padding: 36px 26px 42px; }
+      .top-name { font-size: 38px; }
+      .cert-grid, .facts { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- ===== 사이드바 ===== -->
+    <aside class="sidebar">
+      <!-- 사진을 넣으려면 아래 줄을 <img src="사진파일.jpg" alt="박수연"> 로 바꾸세요 -->
+      <div class="photo">사진 자리</div>
+      <div class="side-name">박 수 연</div>
+      <div class="side-role">뷰티디자인과 · 헤어미용</div>
+
+      <div class="dots"></div>
+
+      <div class="info-block">
+        <div class="info-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        </div>
+        <div class="info-label">SCHOOL</div>
+        <div class="info-text">동일미래과학고등학교<span>뷰티디자인과 3학년</span></div>
+      </div>
+
+      <div class="info-block">
+        <div class="info-icon">
+          <svg viewBox="0 0 24 24"><path d="M9.5 3a3.5 3.5 0 1 0 1.9 6.4l1.1 1.1-1.1 1.1A3.5 3.5 0 1 0 9.5 21a3.5 3.5 0 0 0 3.1-5.1L14 14.5l5.3 5.3 1.4-1.4L13 10.7l7.7-7.7-1.4-1.4L14 6.9l-1.4-1.4A3.5 3.5 0 0 0 9.5 3zm0 2a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm0 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>
+        </div>
+        <div class="info-label">MAJOR</div>
+        <div class="info-text">헤어미용 전공<span>커트 · 펌 · 컬러 · 업스타일</span></div>
+      </div>
+
+      <div class="info-block">
+        <div class="info-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.6 12c-2.1 4.4-9.6 9-9.6 9z"/></svg>
+        </div>
+        <div class="info-label">MOTTO</div>
+        <div class="info-text">기본기가 완성도다<span>연습한 만큼 손에 남는다</span></div>
+      </div>
+    </aside>
+
+    <!-- ===== 본문 ===== -->
+    <main class="main">
+      <div class="top-name">SELF<br>INTRODUCTION</div>
+      <div class="top-sub">동일미래과학고등학교 뷰티디자인과 3학년 · 헤어미용 전공 박수연</div>
+
+      <!-- PROFILE -->
+      <div class="pill">PROFILE</div>
+      <div class="tags">
+        <span class="tag">기본기 중심 연습</span>
+        <span class="tag">스타일 제안</span>
+        <span class="tag">편안한 고객 응대</span>
+      </div>
+      <p class="profile-text">
+        안녕하세요. 동일미래과학고등학교 뷰티디자인과에서 헤어미용을 전공하고 있는 3학년 박수연입니다.
+        손으로 무언가를 만들어내는 일이 좋아 시작한 전공이지만, 지금은 머리 하나로 사람의 인상과
+        기분까지 달라지는 것을 보며 <b>사람의 자신감을 디자인하는 일</b>이라고 생각하고 있습니다.
+      </p>
+      <p class="profile-text">
+        실습할 때는 눈에 보이는 결과보다 과정을 먼저 챙깁니다. 커트 섹션과 각도, 와인딩 텐션처럼
+        기본이 흔들리면 완성도는 반드시 티가 나기 때문입니다. 잘 되지 않는 동작은 될 때까지 반복하고,
+        선생님과 친구들에게 받은 피드백은 메모해 두었다가 다음 실습에 바로 적용합니다.
+      </p>
+
+      <!-- 나의 방향 -->
+      <div class="pill">나의 방향</div>
+      <div class="timeline">
+        <div class="item">
+          <div class="item-head">유행보다 '이 사람에게 어울리는가'</div>
+          <div class="item-body">
+            같은 스타일도 얼굴형과 모질, 생활 패턴에 따라 결과가 달라집니다. 요즘 인기 있는
+            스타일을 그대로 옮기기보다, 손님이 매일 감당할 수 있고 자기 모습에 만족할 수 있는
+            스타일을 제안하는 디자이너가 되고 싶습니다.
+          </div>
+        </div>
+        <div class="item">
+          <div class="item-head">기술은 반복한 시간만큼 손에 남는다</div>
+          <div class="item-body">
+            미용은 하루아침에 되는 일이 아니라는 것을 실습을 통해 배웠습니다. 매일 조금씩
+            더 정확해지는 것을 목표로, 오늘의 실습을 내일의 기본기로 만들어 가고 있습니다.
+          </div>
+        </div>
+      </div>
+
+      <!-- 전공 실기 역량 -->
+      <div class="pill">전공 실기 역량</div>
+      <div class="skill">
+        <div class="skill-top"><span>헤어 커트</span><em>섹션 · 각도 정확도 집중 훈련</em></div>
+        <div class="bar"><i style="width:85%"></i></div>
+      </div>
+      <div class="skill">
+        <div class="skill-top"><span>펌 · 와인딩</span><em>시간 내 균일한 로드 배열</em></div>
+        <div class="bar"><i style="width:78%"></i></div>
+      </div>
+      <div class="skill">
+        <div class="skill-top"><span>헤어 컬러</span><em>색상 이론 및 도포 시술</em></div>
+        <div class="bar"><i style="width:72%"></i></div>
+      </div>
+      <div class="skill">
+        <div class="skill-top"><span>업스타일 · 세팅</span><em>교내 행사 스타일링 경험</em></div>
+        <div class="bar"><i style="width:70%"></i></div>
+      </div>
+      <div class="skill">
+        <div class="skill-top"><span>두피 · 모발 관리</span><em>기초 이론 및 관리 시술</em></div>
+        <div class="bar"><i style="width:65%"></i></div>
+      </div>
+
+      <!-- 활동 -->
+      <div class="pill">학교 활동</div>
+      <div class="timeline">
+        <div class="item">
+          <div class="item-when">3학년</div>
+          <div class="item-head">헤어미용 심화 실습 · 실기 대회 준비</div>
+          <div class="item-body">
+            커트와 펌 실기의 완성도를 높이기 위해 제한 시간 안에 작품을 마무리하는 연습을
+            반복하고 있습니다.
+          </div>
+        </div>
+        <div class="item">
+          <div class="item-when">2학년</div>
+          <div class="item-head">교내 행사 헤어 스타일링 참여</div>
+          <div class="item-body">
+            친구들의 머리를 직접 맡아 시술하면서, 원하는 스타일을 듣고 확인한 뒤 시작하는
+            상담의 중요성을 배웠습니다.
+          </div>
+        </div>
+        <div class="item">
+          <div class="item-when">1학년</div>
+          <div class="item-head">뷰티디자인과 입학 · 헤어미용 기초 과정</div>
+          <div class="item-body">
+            위생 관리와 도구 사용법부터 기초 커트까지, 전공의 바탕이 되는 기본을 익혔습니다.
+          </div>
+        </div>
+      </div>
+
+      <!-- 자격증 -->
+      <div class="pill">자격증</div>
+      <div class="cert-grid">
+        <div class="cert"><div class="cert-name">미용사(일반)</div><div class="cert-tag">국가기술자격 · 필기 합격</div></div>
+        <div class="cert"><div class="cert-name">미용사(일반) 실기</div><div class="cert-tag">응시 준비 중</div></div>
+        <div class="cert"><div class="cert-name">헤어 국가직무능력 실습</div><div class="cert-tag">교내 이수</div></div>
+        <div class="cert"><div class="cert-name">추가 자격 / 수상</div><div class="cert-tag">이곳에 내용을 적어 주세요</div></div>
+      </div>
+
+      <!-- 요약 -->
+      <div class="pill">한눈에 보기</div>
+      <div class="facts">
+        <div class="fact"><div class="fact-num">3년</div><div class="fact-label">헤어미용 전공 실습</div></div>
+        <div class="fact"><div class="fact-num">헤어디자이너</div><div class="fact-label">졸업 후 진로 목표</div></div>
+      </div>
+
+      <!-- 앞으로의 목표 -->
+      <div class="pill">앞으로의 목표</div>
+      <p class="hobby-text">
+        먼저 미용사(일반) 자격증을 취득하고, 커트와 펌 실기를 대회에 나갈 수 있는 수준까지
+        끌어올리는 것이 지금의 목표입니다. 졸업 후에는 살롱 현장에서 다양한 모질과 손님을
+        직접 만나며 경험을 쌓고, 언젠가는 "여기 오면 늘 마음에 든다"는 말을 듣는
+        나만의 감각을 가진 헤어디자이너가 되고 싶습니다.
+      </p>
+    </main>
+
+  </div>
+</body>
+</html>
